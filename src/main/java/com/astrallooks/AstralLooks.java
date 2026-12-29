@@ -1,5 +1,6 @@
 package com.astrallooks;
 
+import com.astrallooks.network.ModNetwork;
 import com.astrallooks.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -15,6 +16,7 @@ public class AstralLooks {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(bus);
         bus.addListener(this::addCreative);
+        ModNetwork.register();
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
